@@ -184,10 +184,9 @@ function M.pick_diff_files()
         --     search = maybe_default_text(),
         -- }
     else
-        builtin_snack.files {
-            title = "git files with diff",
-            cmd = { "zsh", "-c", "git diff --name-only master 2>/dev/null || git diff --name-only main" },
-            search = maybe_default_text(),
+        Snacks.picker.git_diff {
+            on_show = fn_normal,
+            pattern = maybe_default_text(),
         }
     end
 end
