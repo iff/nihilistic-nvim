@@ -133,7 +133,8 @@
           # theme
           # catppuccin-nvim # -> did not like it
           (lib.plugNoCheck "everforest-nvim")
-          (lib.plug "nightfox-nvim")
+          # TODO back to lib.plug once upstream fixes test
+          (lib.plugNoCheck "nightfox-nvim")
           mini-icons
 
           # lsp (minimal)
