@@ -89,7 +89,7 @@ function mod.set()
     vim.api.nvim_create_autocmd("TextYankPost", {
         pattern = "*",
         callback = function()
-            vim.highlight.on_yank {
+            vim.hl.hl_op {
                 higroup = "@comment.Note",
                 timeout = 100,
             }
@@ -113,7 +113,7 @@ function mod.set()
       augroup END
     ]])
 
-    vim.opt.messagesopt:append({ "timeout:4000", "maxheight:50" })
+    vim.opt.messagesopt:append { "timeout:4000", "maxheight:50" }
     require("vim._core.ui2").enable {
         enable = true,
         msg = {
