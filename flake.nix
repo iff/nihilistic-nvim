@@ -163,13 +163,13 @@
         treesitterPlugins = pkgs.vimPlugins.nvim-treesitter.withPlugins (
           _:
           pkgs.vimPlugins.nvim-treesitter.allGrammars
-          ++ [
-            (pkgs.tree-sitter.buildGrammar {
-              language = "lean";
-              version = "unstable-${inputs.tree-sitter-lean.shortRev or "dirty"}";
-              src = inputs.tree-sitter-lean;
-            })
-          ]
+          # ++ [
+          #   (pkgs.tree-sitter.buildGrammar {
+          #     language = "lean";
+          #     version = "unstable-${inputs.tree-sitter-lean.shortRev or "dirty"}";
+          #     src = inputs.tree-sitter-lean;
+          #   })
+          # ]
         );
 
         devPlugins = map lib.plugNoCheck devPluginNames;
