@@ -1,0 +1,12 @@
+when:
+  - event: ["pull_request", "push"]
+    branch: ["main"]
+
+engine: "nixery"
+
+dependencies:
+  nixpkgs:
+    - cachix
+
+steps:
+  - command: "nix --accept-flake-config build --fallback -v --log-format raw > >(tee /tmp/nix-build-out.log) 2> >(tee /tmp/nix-build-err.log >&2)"
